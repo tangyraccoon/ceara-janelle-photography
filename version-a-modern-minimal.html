@@ -1,0 +1,1139 @@
+<!-- Version A: Modern Minimal -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ceara Janelle Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300;1,9..40,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --white: #FFFFFF;
+  --off-white: #F5F5F0;
+  --black: #111111;
+  --accent: #C9956B;
+  --gray: #888888;
+  --light-gray: #E0E0E0;
+  --font-heading: 'DM Sans', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--black);
+  background: var(--white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== SCROLL REVEAL ========== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ========== SIDE NAVIGATION (Desktop) ========== */
+.side-nav {
+  position: fixed;
+  right: 2.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.8rem;
+}
+
+.side-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--gray);
+  transition: color 0.3s ease;
+}
+
+.side-nav a:hover,
+.side-nav a.active {
+  color: var(--black);
+}
+
+.side-nav .nav-label {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateX(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.side-nav a:hover .nav-label,
+.side-nav a.active .nav-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.side-nav .nav-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gray);
+  background: transparent;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.side-nav a:hover .nav-dot,
+.side-nav a.active .nav-dot {
+  border-color: var(--black);
+  background: var(--black);
+}
+
+/* ========== MOBILE NAV ========== */
+.mobile-nav-toggle {
+  display: none;
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 1100;
+  width: 44px;
+  height: 44px;
+  background: var(--white);
+  border: 1px solid var(--light-gray);
+  border-radius: 50%;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background 0.3s ease;
+}
+
+.mobile-nav-toggle span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: var(--black);
+  transition: all 0.3s ease;
+}
+
+.mobile-nav-toggle.open span:nth-child(1) {
+  transform: rotate(45deg) translate(4.5px, 4.5px);
+}
+.mobile-nav-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+.mobile-nav-toggle.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(4.5px, -4.5px);
+}
+
+.mobile-nav-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.97);
+  z-index: 1050;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.mobile-nav-overlay.open {
+  display: flex;
+  opacity: 1;
+}
+
+.mobile-nav-overlay a {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--black);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: color 0.3s ease;
+}
+
+.mobile-nav-overlay a:hover {
+  color: var(--accent);
+}
+
+/* ========== TOP BAR (Logo) ========== */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  padding: 1.5rem 3rem;
+  pointer-events: none;
+}
+
+.top-bar .logo {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--black);
+  pointer-events: auto;
+  text-decoration: none;
+}
+
+/* ========== HERO SECTION ========== */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 6rem 3rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-text h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--black);
+  margin-bottom: 1.5rem;
+}
+
+.hero-text h1 span {
+  display: block;
+}
+
+.hero-text h1 .accent-dot {
+  color: var(--accent);
+}
+
+.hero-tagline {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--gray);
+  line-height: 1.8;
+  max-width: 380px;
+}
+
+.hero-tagline .line {
+  display: block;
+}
+
+.hero-location {
+  margin-top: 2rem;
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hero-image-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-image-wrapper img {
+  width: 100%;
+  height: 85vh;
+  max-height: 700px;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-image-frame {
+  position: relative;
+  margin-left: 3rem;
+}
+
+.hero-image-frame::before {
+  content: '';
+  position: absolute;
+  top: -1.5rem;
+  right: -1.5rem;
+  width: 40%;
+  height: 40%;
+  border-top: 1px solid var(--light-gray);
+  border-right: 1px solid var(--light-gray);
+  z-index: -1;
+}
+
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 3rem;
+  left: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.hero-scroll-indicator .scroll-line {
+  width: 40px;
+  height: 1px;
+  background: var(--light-gray);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-scroll-indicator .scroll-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+  0% { left: -100%; }
+  50% { left: 0; }
+  100% { left: 100%; }
+}
+
+/* ========== PORTFOLIO SECTION ========== */
+#portfolio {
+  padding: 8rem 3rem;
+  background: var(--white);
+}
+
+.section-header {
+  max-width: 1400px;
+  margin: 0 auto 5rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.section-header h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.section-header .section-line {
+  flex: 1;
+  max-width: 200px;
+  height: 1px;
+  background: var(--light-gray);
+}
+
+.section-header .section-number {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--gray);
+}
+
+/* Asymmetric Gallery Grid */
+.gallery-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: minmax(100px, auto);
+  gap: 1.5rem;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+}
+
+.gallery-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 17, 17, 0);
+  transition: background 0.4s ease;
+}
+
+.gallery-item:hover::after {
+  background: rgba(17, 17, 17, 0.12);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+.gallery-item .item-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.gallery-item:hover .item-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.item-overlay span {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+/* Asymmetric positioning */
+.gallery-item:nth-child(1) { grid-column: 1 / 6; grid-row: span 4; }
+.gallery-item:nth-child(2) { grid-column: 6 / 10; grid-row: span 3; margin-top: 3rem; }
+.gallery-item:nth-child(3) { grid-column: 10 / 13; grid-row: span 3; }
+.gallery-item:nth-child(4) { grid-column: 1 / 4; grid-row: span 3; }
+.gallery-item:nth-child(5) { grid-column: 4 / 8; grid-row: span 4; margin-top: -2rem; }
+.gallery-item:nth-child(6) { grid-column: 8 / 13; grid-row: span 3; margin-top: 2rem; }
+.gallery-item:nth-child(7) { grid-column: 1 / 5; grid-row: span 3; margin-top: -1rem; }
+.gallery-item:nth-child(8) { grid-column: 5 / 9; grid-row: span 3; }
+.gallery-item:nth-child(9) { grid-column: 9 / 13; grid-row: span 4; margin-top: -2rem; }
+
+/* ========== ABOUT SECTION ========== */
+#about {
+  padding: 8rem 3rem;
+  background: var(--off-white);
+}
+
+.about-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+.about-image {
+  position: relative;
+}
+
+.about-image img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.about-image::after {
+  content: '';
+  position: absolute;
+  bottom: -1.5rem;
+  left: -1.5rem;
+  width: 60%;
+  height: 60%;
+  border-bottom: 1px solid var(--accent);
+  border-left: 1px solid var(--accent);
+  z-index: -1;
+  opacity: 0.4;
+}
+
+.about-text .section-label {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.about-text h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 2rem;
+}
+
+.about-text p {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.9;
+  color: #555;
+  margin-bottom: 1.5rem;
+  max-width: 480px;
+}
+
+.about-text .signature {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.3rem;
+  font-weight: 300;
+  color: var(--black);
+  margin-top: 1rem;
+}
+
+/* ========== CONTACT SECTION ========== */
+#contact {
+  padding: 10rem 3rem;
+  background: var(--white);
+  text-align: center;
+  position: relative;
+}
+
+#contact::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 80px;
+  background: var(--light-gray);
+}
+
+.contact-inner {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-inner .section-label {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.contact-inner h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+
+.contact-inner p {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--gray);
+  margin-bottom: 2.5rem;
+}
+
+.contact-email {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-weight: 300;
+  color: var(--black);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.contact-email::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-email:hover {
+  color: var(--accent);
+}
+
+.contact-email:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--light-gray);
+  color: var(--black);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.social-links a svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* ========== FOOTER ========== */
+footer {
+  padding: 2.5rem 3rem;
+  text-align: center;
+  border-top: 1px solid var(--light-gray);
+}
+
+footer p {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+/* ========== LIGHTBOX ========== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  cursor: pointer;
+}
+
+.lightbox.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  transform: scale(0.95);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lightbox.open img {
+  transform: scale(1);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-close::before,
+.lightbox-close::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 1.5px;
+  background: white;
+}
+
+.lightbox-close::before { transform: rotate(45deg); }
+.lightbox-close::after { transform: rotate(-45deg); }
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+  color: white;
+}
+
+.lightbox-nav:hover {
+  border-color: rgba(255,255,255,0.7);
+}
+
+.lightbox-prev { left: 2rem; }
+.lightbox-next { right: 2rem; }
+
+.lightbox-nav svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: white;
+  stroke-width: 1.5;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+  .side-nav { display: none; }
+  .mobile-nav-toggle { display: flex; }
+
+  #hero { padding: 5rem 2rem 3rem; }
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .hero-image-frame { margin-left: 0; }
+  .hero-image-wrapper img { height: 50vh; }
+  .hero-scroll-indicator { display: none; }
+
+  #portfolio { padding: 5rem 2rem; }
+  .section-header { margin-bottom: 3rem; }
+
+  .gallery-grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1rem;
+  }
+  .gallery-item:nth-child(1) { grid-column: 1 / 4; grid-row: span 3; }
+  .gallery-item:nth-child(2) { grid-column: 4 / 7; grid-row: span 2; margin-top: 0; }
+  .gallery-item:nth-child(3) { grid-column: 1 / 3; grid-row: span 2; }
+  .gallery-item:nth-child(4) { grid-column: 3 / 7; grid-row: span 3; }
+  .gallery-item:nth-child(5) { grid-column: 1 / 4; grid-row: span 2; margin-top: 0; }
+  .gallery-item:nth-child(6) { grid-column: 4 / 7; grid-row: span 2; margin-top: 0; }
+  .gallery-item:nth-child(7) { grid-column: 1 / 3; grid-row: span 2; margin-top: 0; }
+  .gallery-item:nth-child(8) { grid-column: 3 / 5; grid-row: span 2; }
+  .gallery-item:nth-child(9) { grid-column: 5 / 7; grid-row: span 3; margin-top: 0; }
+
+  #about { padding: 5rem 2rem; }
+  .about-inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .about-image img { max-width: 100%; }
+
+  #contact { padding: 6rem 2rem; }
+}
+
+@media (max-width: 640px) {
+  .top-bar { padding: 1.2rem 1.5rem; }
+  #hero { padding: 4rem 1.5rem 2rem; min-height: auto; }
+  .hero-text h1 { font-size: 2.5rem; }
+  .hero-image-frame::before { display: none; }
+
+  #portfolio { padding: 4rem 1rem; }
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .gallery-item:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+    margin-top: 0;
+  }
+  .gallery-item:nth-child(1),
+  .gallery-item:nth-child(5),
+  .gallery-item:nth-child(9) {
+    grid-column: 1 / -1;
+  }
+
+  .section-header { flex-direction: column; align-items: flex-start; }
+  .section-header .section-line { max-width: 80px; }
+
+  #about { padding: 4rem 1.5rem; }
+  .about-image::after { display: none; }
+  .about-text p { font-size: 0.9rem; }
+
+  #contact { padding: 5rem 1.5rem; }
+  #contact::before { height: 50px; }
+
+  .lightbox-nav { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+  <a href="#hero" class="logo">Ceara Janelle</a>
+</div>
+
+<!-- Side Navigation (Desktop) -->
+<nav class="side-nav" aria-label="Section navigation">
+  <a href="#hero" class="active" data-section="hero">
+    <span class="nav-label">Home</span>
+    <span class="nav-dot"></span>
+  </a>
+  <a href="#portfolio" data-section="portfolio">
+    <span class="nav-label">Portfolio</span>
+    <span class="nav-dot"></span>
+  </a>
+  <a href="#about" data-section="about">
+    <span class="nav-label">About</span>
+    <span class="nav-dot"></span>
+  </a>
+  <a href="#contact" data-section="contact">
+    <span class="nav-label">Contact</span>
+    <span class="nav-dot"></span>
+  </a>
+</nav>
+
+<!-- Mobile Navigation -->
+<button class="mobile-nav-toggle" aria-label="Toggle navigation">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+<div class="mobile-nav-overlay">
+  <a href="#hero">Home</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- ========== HERO ========== -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text reveal">
+      <h1>
+        <span>Ceara</span>
+        <span>Janelle<span class="accent-dot">.</span></span>
+      </h1>
+      <p class="hero-tagline">
+        <span class="line">Portrait + lifestyle + all the feels.</span>
+        <span class="line">Lover of life, stories &amp; the people in them.</span>
+      </p>
+      <p class="hero-location">Bay Area, California</p>
+    </div>
+    <div class="hero-image-wrapper reveal reveal-delay-2">
+      <div class="hero-image-frame">
+        <img src="https://images-pw.pixieset.com/elementfield/e5KEAx/IMG_5961-cd6e188d-1000.jpg" alt="Portrait by Ceara Janelle Photography" loading="eager">
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- ========== PORTFOLIO ========== -->
+<section id="portfolio">
+  <div class="section-header reveal">
+    <h2>Selected Work</h2>
+    <span class="section-line"></span>
+    <span class="section-number">01 / Portfolio</span>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item reveal">
+      <img src="https://images-pw.pixieset.com/elementfield/e5KEAx/IMG_6141-3fd99a7e-1000.jpg" alt="Portrait photography by Ceara Janelle" loading="lazy">
+      <div class="item-overlay"><span>View</span></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1">
+      <img src="https://images-pw.pixieset.com/elementfield/e5KEAx/IMG_7529-5ab54515-1000.jpg" alt="Lifestyle photography by Ceara Janelle" loading="lazy">
+      <div class="item-overlay"><span>View</span></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2">
+      <img src="https://images-pw.pixieset.com/elementfield/e5KEAx/IMG_7875-c1188b38-1000.jpg" alt="Portrait session by Ceara Janelle" loading="lazy">
+      <div class="item-overlay"><span>View</span></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1">
+      <img src="https://images-pw.pixieset.com/elementfield/e5KEAx/IMG_4928-c23f03f8-1000.jpg" alt="Photography by Ceara Janelle" loading="lazy">
+      <div class="item-overlay"><span>View</span></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2">
+      <img src="https://images-pw.pixieset.com/elementfield/e5KEAx/IMG_5080-3088810b-1000.jpg" alt="Lifestyle portrait by Ceara Janelle" loading="lazy">
+      <div class="item-overlay"><span>View</span></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-3">
+      <img src="https://images-pw.pixieset.com/elementfield/e5KEAx/IMG_2598-2ab87bad-1000.jpg" alt="Portrait by Ceara Janelle" loading="lazy">
+      <div class="item-overlay"><span>View</span></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2">
+      <img src="https://images-pw.pixieset.com/elementfield/e5KEAx/IMG_2762-8b7d3dbd-1000.jpg" alt="Photography session by Ceara Janelle" loading="lazy">
+      <div class="item-overlay"><span>View</span></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-3">
+      <img src="https://images-pw.pixieset.com/elementfield/e5KEAx/IMG_5775-28fb9e05-1000.jpg" alt="Lifestyle photography by Ceara Janelle" loading="lazy">
+      <div class="item-overlay"><span>View</span></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-4">
+      <img src="https://images-pw.pixieset.com/elementfield/e5KEAx/IMG_0815-2-15302b3e-1000.jpg" alt="Portrait photography by Ceara Janelle" loading="lazy">
+      <div class="item-overlay"><span>View</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-image reveal">
+      <img src="https://images-pw.pixieset.com/elementfield/e5KEAx/IMG_2584-e055167c-1000.jpg" alt="Ceara Janelle, Photographer" loading="lazy">
+    </div>
+    <div class="about-text">
+      <span class="section-label reveal">02 / About</span>
+      <h2 class="reveal reveal-delay-1">The person behind<br>the lens.</h2>
+      <p class="reveal reveal-delay-2">
+        I believe the most beautiful photographs are born from genuine connection. My approach is simple: create space for real moments to unfold, then capture them with intention and heart.
+      </p>
+      <p class="reveal reveal-delay-3">
+        Based in the Bay Area, I specialize in portrait and lifestyle photography that tells your story. Whether it's the quiet tenderness of a couple, the unbridled joy of a family, or the confidence of someone stepping into their own light, I'm here for all of it.
+      </p>
+      <p class="reveal reveal-delay-3">
+        Every session is a collaboration. Every image is a feeling preserved.
+      </p>
+      <span class="signature reveal reveal-delay-4">Ceara Janelle</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact">
+  <div class="contact-inner">
+    <span class="section-label reveal">03 / Contact</span>
+    <h2 class="reveal reveal-delay-1">Let's create<br>something together.</h2>
+    <p class="reveal reveal-delay-2">Currently booking sessions in the Bay Area and available for travel worldwide. Reach out and let's talk about your story.</p>
+    <a href="mailto:hello@cearajanelle.com" class="contact-email reveal reveal-delay-3">hello@cearajanelle.com</a>
+    <div class="social-links reveal reveal-delay-4">
+      <a href="https://instagram.com/cearajanelle" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </a>
+      <a href="https://facebook.com/cearajanelle" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="https://pinterest.com/cearajanelle" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+        <svg viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641 0 12.017 0z"/></svg>
+      </a>
+      <a href="https://tiktok.com/@cearajanelle" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+        <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <p>&copy; 2026 Ceara Janelle Photography. All rights reserved.</p>
+</footer>
+
+<!-- ========== LIGHTBOX ========== -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" aria-label="Close lightbox"></button>
+  <button class="lightbox-nav lightbox-prev" aria-label="Previous image">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <img src="" alt="Lightbox image">
+  <button class="lightbox-nav lightbox-next" aria-label="Next image">
+    <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"></polyline></svg>
+  </button>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ===== Scroll Reveal =====
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // ===== Side Navigation Active State =====
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.side-nav a');
+
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.classList.remove('active'));
+        const activeLink = document.querySelector(`.side-nav a[data-section="${entry.target.id}"]`);
+        if (activeLink) activeLink.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3, rootMargin: '-10% 0px -10% 0px' });
+
+  sections.forEach(section => navObserver.observe(section));
+
+  // ===== Mobile Navigation =====
+  const mobileToggle = document.querySelector('.mobile-nav-toggle');
+  const mobileOverlay = document.querySelector('.mobile-nav-overlay');
+  const mobileLinks = mobileOverlay.querySelectorAll('a');
+
+  mobileToggle.addEventListener('click', () => {
+    mobileToggle.classList.toggle('open');
+    mobileOverlay.classList.toggle('open');
+    document.body.style.overflow = mobileOverlay.classList.contains('open') ? 'hidden' : '';
+  });
+
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      mobileToggle.classList.remove('open');
+      mobileOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // ===== Lightbox =====
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = lightbox.querySelector('img');
+  const lightboxClose = lightbox.querySelector('.lightbox-close');
+  const lightboxPrev = lightbox.querySelector('.lightbox-prev');
+  const lightboxNext = lightbox.querySelector('.lightbox-next');
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  let currentIndex = 0;
+
+  const gallerySrcs = Array.from(galleryItems).map(item => item.querySelector('img').src);
+
+  function openLightbox(index) {
+    currentIndex = index;
+    lightboxImg.src = gallerySrcs[currentIndex];
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function showPrev() {
+    currentIndex = (currentIndex - 1 + gallerySrcs.length) % gallerySrcs.length;
+    lightboxImg.src = gallerySrcs[currentIndex];
+  }
+
+  function showNext() {
+    currentIndex = (currentIndex + 1) % gallerySrcs.length;
+    lightboxImg.src = gallerySrcs[currentIndex];
+  }
+
+  galleryItems.forEach((item, i) => {
+    item.addEventListener('click', () => openLightbox(i));
+  });
+
+  lightboxClose.addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
+  lightboxPrev.addEventListener('click', (e) => { e.stopPropagation(); showPrev(); });
+  lightboxNext.addEventListener('click', (e) => { e.stopPropagation(); showNext(); });
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') showPrev();
+    if (e.key === 'ArrowRight') showNext();
+  });
+
+  // ===== Smooth Scroll for Nav Links =====
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
